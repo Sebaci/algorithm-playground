@@ -1,0 +1,59 @@
+/* All colors live here as custom properties; components never hard-code colors.
+   The <html> element always carries data-theme="light" or "dark" — the "system"
+   preference is resolved in JS (ThemeToggle + inline script in index.html). */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --bg-panel: #ffffff;
+  --bg-inset: #eaedf2;
+  --text: #1c2330;
+  --text-muted: #5d6878;
+  --border: #dbe0e8;
+  --shadow: 0 1px 3px rgb(16 24 40 / 0.07), 0 1px 2px rgb(16 24 40 / 0.05);
+
+  --accent: #2563eb;
+  --accent-soft: #2563eb22;
+  --accent-contrast: #ffffff;
+
+  --frozen: #15803d;
+  --frozen-soft: #15803d1f;
+  --current: #d97706;
+  --current-soft: #d9770626;
+  --queued: #7c3aed;
+  --queued-soft: #7c3aed1c;
+  --improve: #0d9488;
+  --danger: #dc2626;
+
+  --node-unvisited: #cbd2dc;
+  --edge: #b6bfcc;
+  --path-soft: #facc1540;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #11151c;
+  --bg-panel: #1a2029;
+  --bg-inset: #232b37;
+  --text: #e7ebf1;
+  --text-muted: #9aa6b6;
+  --border: #2d3543;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+
+  --accent: #60a5fa;
+  --accent-soft: #60a5fa2b;
+  --accent-contrast: #0b1220;
+
+  --frozen: #4ade80;
+  --frozen-soft: #4ade8026;
+  --current: #fbbf24;
+  --current-soft: #fbbf2430;
+  --queued: #a78bfa;
+  --queued-soft: #a78bfa26;
+  --improve: #2dd4bf;
+  --danger: #f87171;
+
+  --node-unvisited: #3a4452;
+  --edge: #46505f;
+  --path-soft: #eab30833;
+}
