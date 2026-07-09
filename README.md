@@ -13,6 +13,10 @@ built for the moment a student asks *"but why does that work?"*.
 - **Daisy Trail (Heaviest Grid Path)** — a cow 🐄 descends a grid eating daisies 🌼;
   dynamic programming (maximum-weight falling path) computes the best route, then the
   cow walks it.
+- **Closest Pair of Points** — divide and conquer in O(n log n): the top-level call is
+  animated in detail (median split, strip scan with the ≤ 7-comparison window), the
+  recursive halves collapse to their results, and a recursion explorer lets you descend
+  into any sub-call and back. Includes the 2δ × δ packing-argument diagram.
 
 ## Controls
 

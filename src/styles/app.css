@@ -288,7 +288,8 @@ kbd {
 /* ---------- Visualization layout ---------- */
 
 .dijkstra-view,
-.daisy-view {
+.daisy-view,
+.cp-view {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
   gap: 14px;
@@ -297,7 +298,8 @@ kbd {
 
 @media (max-width: 980px) {
   .dijkstra-view,
-  .daisy-view {
+  .daisy-view,
+  .cp-view {
     grid-template-columns: 1fr;
   }
 }
@@ -609,6 +611,322 @@ kbd {
   margin: 0;
   font-size: 30px;
   font-weight: 800;
+}
+
+/* ---------- Closest pair plane ---------- */
+
+.cp-plane {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.cp-plane .half { transition: fill 0.25s; }
+.cp-plane .half.left { fill: var(--accent-soft); }
+.cp-plane .half.right { fill: var(--queued-soft); }
+
+.cp-plane .divide-line {
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.cp-plane .strip-band {
+  fill: var(--path-soft);
+  stroke: var(--current);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.cp-plane .strip-band.faded { opacity: 0.55; }
+
+.cp-plane .scan-window {
+  fill: var(--current-soft);
+  stroke: var(--current);
+  stroke-width: 2;
+}
+
+.cp-plane .pt circle {
+  fill: var(--node-unvisited);
+  stroke: var(--bg-panel);
+  stroke-width: 2;
+  transition: fill 0.25s, opacity 0.25s;
+}
+
+.cp-plane .pt.left circle { fill: var(--accent); }
+.cp-plane .pt.right circle { fill: var(--queued); }
+.cp-plane .pt.dim { opacity: 0.15; }
+
+.cp-plane .pt.active circle {
+  stroke: var(--current);
+  stroke-width: 3.5;
+}
+
+.cp-plane .pt.too-far circle {
+  stroke: var(--danger);
+  stroke-width: 3.5;
+}
+
+.cp-plane .pt-label {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  fill: var(--text-muted);
+  paint-order: stroke;
+  stroke: var(--bg-inset);
+  stroke-width: 3.5;
+}
+
+.cp-plane .pair line {
+  stroke-width: 2.5;
+  transition: stroke 0.25s;
+}
+
+.cp-plane .pair text {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--bg-inset);
+  stroke-width: 4;
+}
+
+.cp-plane .pair.left-pair line { stroke: var(--accent); }
+.cp-plane .pair.left-pair text { fill: var(--accent); }
+.cp-plane .pair.right-pair line { stroke: var(--queued); }
+.cp-plane .pair.right-pair text { fill: var(--queued); }
+.cp-plane .pair.faded { opacity: 0.45; }
+
+.cp-plane .pair.best line {
+  stroke: var(--frozen);
+  stroke-width: 4;
+}
+
+.cp-plane .pair.best text { fill: var(--frozen); }
+
+.cp-plane .pair.best.final line {
+  filter: drop-shadow(0 0 4px var(--frozen));
+}
+
+.cp-plane .pair.comparing line {
+  stroke: var(--current);
+  stroke-width: 3.5;
+  stroke-dasharray: 8 5;
+  animation: edge-march 0.6s linear infinite;
+}
+
+.cp-plane .pair.comparing text { fill: var(--current); }
+
+.cp-plane .pair.brute line {
+  stroke: var(--edge);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.cp-plane .pair.brute text { fill: var(--text-muted); }
+
+.swatch.cp-left { background: var(--accent); border-radius: 50%; }
+.swatch.cp-right { background: var(--queued); border-radius: 50%; }
+.swatch.cp-best { background: var(--frozen); height: 4px; border-radius: 2px; }
+.swatch.cp-comparing { background: var(--current); height: 4px; border-radius: 2px; }
+.swatch.cp-strip { background: var(--path-soft); border: 1px dashed var(--current); }
+.swatch.cp-window { background: var(--current-soft); border: 1px solid var(--current); }
+
+.explore-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 0 0 10px;
+  font-size: 13.5px;
+}
+
+.explore-banner button {
+  border: 1px solid var(--accent);
+  background: var(--bg-panel);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cp-result .big-number {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+}
+
+.cp-deltas {
+  margin: 0;
+  padding-left: 20px;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cp-deltas li { padding: 1px 0; }
+
+.cp-strip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.strip-chip {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.strip-chip.done {
+  background: var(--frozen-soft);
+  border-color: var(--frozen);
+  color: var(--frozen);
+}
+
+.strip-chip.active {
+  background: var(--current-soft);
+  border-color: var(--current);
+  color: var(--current);
+  font-weight: 700;
+}
+
+.strip-chip.target { border-color: var(--current); color: var(--text); }
+.strip-chip.too-far { border-color: var(--danger); color: var(--danger); text-decoration: line-through; }
+
+.explorer-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.explorer-crumbs .crumb {
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+}
+
+.explorer-crumbs .crumb:not(:first-child)::before {
+  content: '› ';
+  color: var(--text-muted);
+}
+
+.explorer-crumbs .crumb.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.explorer-facts {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+p.explorer-facts {
+  padding-left: 0;
+}
+
+.explorer-facts li { padding: 1px 0; }
+
+.explorer-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.explorer-buttons button {
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.explorer-buttons button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.explorer-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Closest pair notes diagram ---------- */
+
+.cp-diagram-wrap {
+  margin: 14px auto;
+  max-width: 520px;
+}
+
+.cp-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.cp-diagram .diag-strip { fill: var(--path-soft); }
+
+.cp-diagram .diag-mid {
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.cp-diagram .diag-box {
+  fill: var(--current-soft);
+  stroke: var(--current);
+  stroke-width: 2;
+}
+
+.cp-diagram .diag-grid {
+  stroke: var(--current);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+
+.cp-diagram .diag-dot.left { fill: var(--accent); }
+.cp-diagram .diag-dot.right { fill: var(--queued); }
+
+.cp-diagram .diag-p {
+  fill: var(--current);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.cp-diagram .diag-label {
+  font-size: 13px;
+  fill: var(--text-muted);
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+}
+
+.cp-diagram .diag-label.strong {
+  fill: var(--text);
+  font-weight: 700;
+  font-size: 15px;
 }
 
 /* ---------- Step panel & player ---------- */
